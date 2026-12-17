@@ -9,6 +9,16 @@ struct flight
 	int availableseats;
 	float ticketprice;
 };
+typedef struct
+{
+    char title[5];
+    char name[20];
+    int age;
+    char gender[10];
+    char country[30];
+    char country_phonenumber[30];
+    char email[30];
+} passenger;
 void displayflights(struct flight f[], int n)
 {
 	int i;
@@ -76,18 +86,68 @@ void checkavailability(struct flight f[], int n)
 	if(found == 0)
 		printf("flight not found.");
 }
-
+void addPassenger(passenger p[], int *Count)
+{
+    if(*Count > 800)
+    {
+        printf("Maximum passenger limit reached.\n");
+        return;
+    }
+    printf("Enter the title(Mr. or Mrs.):\n");
+    scanf("%s", p[*Count].title);
+    printf("Enter the name:\n");
+    scanf("%s", p[*Count].name);
+    printf("Enter the age:\n");
+    scanf("%d", &p[*Count].age);
+    printf("Enter the gender:\n");
+    scanf("%s", p[*Count].gender);
+    printf("Enter the country:\n");
+    scanf("%s", p[*Count].country);
+    printf("Enter the country phone number:\n");
+    scanf("%s", p[*Count].country_phonenumber);
+    printf("Enter the email:\n");
+    scanf("%s", p[*Count].email);
+    (*Count)++;
+    printf("Passenger registered successfully!\n");
+}
+void displayPassengers(passenger p[], int Count)
+{
+    if(Count == 0)
+    {
+        printf("No passengers registered yet.\n");
+        return;
+    }
+    for(int i = 0; i < Count; i++)
+    {
+        printf("\n------------------------------------------\n");
+        printf("Title: %s\n", p[i].title);
+        printf("Name: %s\n", p[i].name);
+        printf("Age: %d\n", p[i].age);
+        printf("Gender: %s\n", p[i].gender);
+        printf("Country: %s\n", p[i].country);
+        printf("Phone number: %s\n", p[i].country_phonenumber);
+        printf("Email: %s\n", p[i].email);
+    }
+} 
 void main()
 {
 	int n=5, choice;
-	struct flight f[10] = {{ 101, "skyjet", "bengaluru", "mumbai", 120, 120, 1356.45},  { 102, "skybus", "bengaluru", "delhi", 230, 140, 1650.45},  { 103, "airbus", "bengaluru", "chennai", 540, 320, 2430.45}, 
-	 { 104, "skyjet", "bengaluru", "pune", 120, 60, 1356.45},  { 105, "skybus", "bengaluru", "newyork", 600, 425, 4320.12}};
+	int count = 0;
+	struct flight f[10] =
+    {
+        {101, "Emirates", "Bengaluru(BLR)", "Dubai(DXB)", 800, 120, 587.45},
+        {102, "Lufthansa", "Bengaluru(BLR)", "Frankfurt(FRA)", 230, 140, 607.45},
+        {103, "Cathay Pacific", "Bengaluru(BLR)", "Honk Kong(HKG)", 375, 320, 577.45},
+        {104, "Quatar", "Bengaluru(BLR)", "Doha(DOH)", 300, 60, 507.45},
+        {105, "Delta", "Bengaluru(BLR)", "New York(JFK)", 830, 425, 800.12}
+    };
+	passenger p[800];
 	do
 	{
 		printf("\n--------------------------------------------------------------------------------------------------------------------\n");
 		printf("\n--------------------------------------------------------------------------------------------------------------------\n");
 		printf("\t\t\t\t\t\t FLIGHT CONSOLE APPLICATION\n");
-		printf("\nplease enter:\n 1 for displaying scheduled flights\n 2 for searching flight\n 3 for adding flights\n 4 for checking availability\n 5 for exit: ");
+		printf("\nplease enter:\n 1 for displaying scheduled flights\n 2 for searching flight\n 3 for adding flights\n 4 for checking availability\n 5 for adding passenger \n 6 for displaying passengers \n 7 for exit: ");
 		scanf("%d", &choice);
 		switch(choice)
 		{
@@ -101,9 +161,14 @@ void main()
 					break;
 			case 4: checkavailability(f,n);
 					break;
-			case 5: break;
+			case 5: addPassenger(p, &count);
+					break;
+			case 6: displayPassengers(p, count);
+					break;
+			case 7: printf("Exiting...");
+					break;
 			default: printf("invalid choice!");
 			         break;
 		}
-	}while(choice != 5);
+	}while(choice != 7);
 }
